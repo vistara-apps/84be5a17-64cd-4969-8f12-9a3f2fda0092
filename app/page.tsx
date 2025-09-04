@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { ConnectWallet } from '@coinbase/onchainkit/wallet';
-import { Identity } from '@coinbase/onchainkit/identity';
+import { Identity, Name, Avatar, Address } from '@coinbase/onchainkit/identity';
 import { DEAL_STAGES, DealStage, Deal, Contact } from '@/app/types';
 import { useDealStore } from '@/app/store/deals';
 import { StageColumn } from '@/app/components/StageColumn';
@@ -95,7 +95,11 @@ export default function Home() {
               </button>
               
               {address ? (
-                <Identity address={address} />
+                <Identity address={address}>
+                  <Avatar />
+                  <Name />
+                  <Address />
+                </Identity>
               ) : (
                 <ConnectWallet />
               )}
